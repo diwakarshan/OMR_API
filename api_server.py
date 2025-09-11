@@ -7,9 +7,22 @@ from OMR_Main import evaluate_omr
 app = FastAPI(title="OMR API")
 
 # Predefined answer key (modify as per your exam)
-ANSWER_KEY = [1, 2, 0, 2, 4]
-QUESTIONS = 5
-CHOICES = 5
+ANSWER_KEY = [
+    0, 1, 2, 3, 0, 1, 2, 3, 0, 1,
+    2, 3, 1, 0, 3, 2, 1, 0, 2, 3,
+    0, 2, 1, 3, 0, 1, 3, 2, 0, 1,
+    2, 3, 1, 0, 3, 2, 1, 0, 2, 3,
+    0, 1, 2, 3, 0, 1, 2, 3, 0, 1,
+    2, 3, 1, 0, 3, 2, 1, 0, 2, 3,
+    0, 1, 2, 3, 0, 1, 2, 3, 0, 1,
+    2, 3, 1, 0, 3, 2, 1, 0, 2, 3,
+    0, 1, 2, 3, 0, 1, 2, 3, 0, 1,
+    2, 3, 1, 0, 3, 2, 1, 0, 2, 3,
+    0, 1, 2, 3, 0, 1, 2, 3, 0, 1,
+    2, 3, 1, 0, 3, 2, 1, 0, 2, 3
+]
+QUESTIONS = 120
+CHOICES = 4
 
 @app.post("/evaluate")
 async def evaluate(sheet: UploadFile = File(...)):
